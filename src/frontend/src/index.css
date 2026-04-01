@@ -1,0 +1,260 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/assets/fonts/Satoshi.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* AeroScan dark theme tokens */
+    --background: 0.09 0.008 220;
+    --foreground: 0.95 0.008 220;
+    /* FIX 1: Lighten card slightly for better section contrast */
+    --card: 0.145 0.012 220;
+    --card-foreground: 0.95 0.008 220;
+    --popover: 0.145 0.012 220;
+    --popover-foreground: 0.95 0.008 220;
+    --primary: 0.72 0.18 185;
+    --primary-foreground: 0.09 0.008 220;
+    --secondary: 0.19 0.013 220;
+    --secondary-foreground: 0.95 0.008 220;
+    --muted: 0.19 0.013 220;
+    /* FIX 1: Raise muted-foreground from 0.55 → 0.64 for body text legibility */
+    --muted-foreground: 0.64 0.022 220;
+    --accent: 0.19 0.013 220;
+    --accent-foreground: 0.95 0.008 220;
+    --destructive: 0.62 0.22 25;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.23 0.015 220;
+    --input: 0.23 0.015 220;
+    --ring: 0.72 0.18 185;
+
+    /* Custom brand tokens */
+    --teal: 0.72 0.18 185;
+    --teal-dim: 0.55 0.12 185;
+    --amber-stat: 0.78 0.16 65;
+
+    --chart-1: 0.72 0.18 185;
+    --chart-2: 0.78 0.16 65;
+    --chart-3: 0.62 0.22 25;
+    --chart-4: 0.65 0.14 280;
+    --chart-5: 0.7 0.15 140;
+
+    --sidebar: 0.11 0.008 220;
+    --sidebar-foreground: 0.95 0.008 220;
+    --sidebar-primary: 0.72 0.18 185;
+    --sidebar-primary-foreground: 0.09 0.008 220;
+    --sidebar-accent: 0.19 0.013 220;
+    --sidebar-accent-foreground: 0.95 0.008 220;
+    --sidebar-border: 0.23 0.015 220;
+    --sidebar-ring: 0.72 0.18 185;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .dot-grid-bg {
+    background-image: radial-gradient(
+      circle,
+      oklch(0.72 0.18 185 / 0.12) 1px,
+      transparent 1px
+    );
+    background-size: 28px 28px;
+  }
+
+  .text-teal {
+    color: oklch(var(--teal));
+  }
+
+  .text-amber-stat {
+    color: oklch(var(--amber-stat));
+  }
+
+  .bg-teal {
+    background-color: oklch(var(--teal));
+  }
+
+  .border-teal {
+    border-color: oklch(var(--teal));
+  }
+
+  .glow-teal {
+    box-shadow: 0 0 24px 4px oklch(var(--teal) / 0.3);
+  }
+
+  /* FIX 3: Premium gradient CTA button with depth + hover magnetism */
+  .btn-gradient-teal {
+    background: linear-gradient(
+      135deg,
+      oklch(0.74 0.19 185) 0%,
+      oklch(0.68 0.2 172) 100%
+    );
+    box-shadow: 0 0 32px oklch(0.72 0.18 185 / 0.35), 0 4px 20px
+      oklch(0.72 0.18 185 / 0.2), inset 0 1px 0 oklch(1 0 0 / 0.15);
+    transition: box-shadow 0.3s ease, transform 0.2s ease, opacity 0.2s ease;
+  }
+  .btn-gradient-teal:hover:not(:disabled) {
+    box-shadow: 0 0 52px oklch(0.72 0.18 185 / 0.55), 0 8px 32px
+      oklch(0.72 0.18 185 / 0.3), inset 0 1px 0 oklch(1 0 0 / 0.2);
+    transform: scale(1.018) translateY(-1px);
+  }
+  .btn-gradient-teal:disabled {
+    opacity: 0.38;
+    box-shadow: none;
+    transform: none;
+  }
+
+  /* FIX 2: Ambient radial teal glow for section backgrounds */
+  .ambient-teal-top {
+    position: relative;
+  }
+  .ambient-teal-top::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 70% 50% at 50% 0%,
+      oklch(0.72 0.18 185 / 0.07) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .ambient-teal-center {
+    position: relative;
+  }
+  .ambient-teal-center::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      ellipse 60% 60% at 50% 50%,
+      oklch(0.72 0.18 185 / 0.05) 0%,
+      transparent 70%
+    );
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* FIX 2: Section divider — hairline fade */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      oklch(0.72 0.18 185 / 0.2) 30%,
+      oklch(0.72 0.18 185 / 0.35) 50%,
+      oklch(0.72 0.18 185 / 0.2) 70%,
+      transparent 100%
+    );
+  }
+
+  .section-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .section-reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .stagger-1 {
+    transition-delay: 0.1s;
+  }
+  .stagger-2 {
+    transition-delay: 0.2s;
+  }
+  .stagger-3 {
+    transition-delay: 0.3s;
+  }
+  .stagger-4 {
+    transition-delay: 0.4s;
+  }
+
+  .service-card-bullets {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    transition: max-height 0.4s ease, opacity 0.4s ease;
+  }
+
+  .service-card:hover .service-card-bullets {
+    max-height: 200px;
+    opacity: 1;
+  }
+
+  .service-card:hover .service-card-tagline {
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+  }
+
+  .service-card-tagline {
+    max-height: 60px;
+    opacity: 1;
+    transition: max-height 0.4s ease, opacity 0.3s ease;
+  }
+}
+
+@keyframes scroll-left {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@layer utilities {
+  .animate-scroll-left {
+    animation: scroll-left 28s linear infinite;
+  }
+}
